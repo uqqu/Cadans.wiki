@@ -128,6 +128,8 @@ Layer rules can contain multiple independent conditions separated by commas:
 
 ```text
 c:XamlExplorerHostIslandWindow, firefox.exe[-t:Google|Yahoo], t:^Total Commander
+```
+```text
 -explorer.exe[t:File Explorer$], -browsers[-firefox.exe, -chrome.exe], -games
 ```
 
