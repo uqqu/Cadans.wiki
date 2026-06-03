@@ -149,19 +149,28 @@ The number of layouts and assignments is not limited.
 
 ##
 
-### > Processes
+### > Window contexts
 
-You can also set a process rule for each layer. A layer’s assignments can be excluded from certain applications, or limited to a specific process or group of processes.
+You can also set a window rule for each layer. A layer's assignments can be excluded from certain applications, or limited to a specific process, window class, title state, tab title, or predefined group.
 
-This allows you to fine-tune the behavior of each event depending on the active process and layout – without having to think about it during use.  
+This allows you to fine-tune the behavior of each event depending on the active window and layout - without having to think about it during use.
 
-Layers without process rules apply everywhere.  
-To exclude a process or group, use `-app.exe`. There is no need to explicitly specify that the layer should be active for all other processes.  
-To restrict a layer to specific processes, use `+app.exe, app_2.exe`.  
+Layers without window rules apply everywhere.
 
-For convenience, processes can be grouped in the settings – `browsers=firefox.exe, chrome.exe, edge.exe, …`.  
-These group names can be used in rules, including with additional refinements – `-browsers, +firefox.exe`.  
-Updating a group in the settings automatically affects all layers where it is used.  
+Rules can use process names, `c:` for window classes, `t:` for title regular expressions, nested refinements, inversion with `-`, and predefined groups from the settings:
+
+```text
+browsers[t:Cadans]
+explorer.exe[c:XamlExplorerHostIslandWindow]
+-games
+```
+
+Individual assignments can also have their own window rules. By default, an assignment rule is applied together with the layer rule, narrowing where that assignment is available. If the assignment rule starts with `!`, it overrides the layer rule for that assignment.
+
+For example, a browser-scoped layer can contain one assignment limited to `t:GitHub`, while another assignment can use `!explorer.exe` and work in Explorer independently of the layer's browser rule.
+
+For convenience, processes can be grouped in the settings - `browsers=firefox.exe, chrome.exe, edge.exe, ...`.
+Updating a group in the settings automatically affects all layers and assignments where it is used.
 
 ##
 
