@@ -140,6 +140,24 @@ If no tap assignment exists, it is created automatically with default values.
 
 ##
 
+### > Window rule
+
+Each assignment can be limited to specific windows with the same rule syntax used by layers: process names, `c:` class rules, `t:` title regular expressions, predefined groups, nested refinements, and inversion with `-`.
+
+By default, an assignment window rule is combined with the layer's window rule. For example, if a layer is limited to `browsers`, an assignment rule `t:GitHub` makes that assignment available only in browser windows whose title contains `GitHub`.
+
+In browsers, the window title usually follows the active tab, so title rules can often be used for tab-specific behavior.
+
+Start the assignment rule with `!` to ignore the layer's window rule for that assignment:
+
+```text
+!explorer.exe
+```
+
+Leave the field empty to follow only the layer rule.
+
+##
+
 ### > Name in GUI
 
 And the simplest option – how this assignment appears in the interface.  
