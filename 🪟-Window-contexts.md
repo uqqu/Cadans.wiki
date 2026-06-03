@@ -1,6 +1,4 @@
-# Window contexts
-
-Window contexts let you limit a layer to specific windows.
+Window contexts let you limit layers or individual assignments to specific windows.
 
 A context can match:
 
@@ -12,15 +10,25 @@ A context can match:
 
 This is useful when the same event should behave differently in different applications, windows, tabs, panels, or other title states.
 
-## 
+## Layer and assignment scope
 
-By default, a layer is active everywhere.
+By default, a layer is active everywhere, and assignments inside it follow the layer's scope.
 
 If a layer has window rules, Cadans checks the currently active window and decides whether that layer should be active in the current context.
 
-Context tracking is enabled only when at least one active layer uses window rules, automatically switches to a simplified tracking mode when no active rules contain title conditions, and relies on Windows event subscriptions rather than continuous polling.
+Individual assignments can also have their own window rules. By default, an assignment rule is combined with the layer rule, so the assignment is available only where both rules match.
 
-Window rules are configured in the layer meta editing form.
+An assignment rule can start with `!` to override the layer rule for that assignment:
+
+```text
+!firefox.exe
+```
+
+This makes the assignment use its own rule instead of being limited by the layer's rule. Leave the assignment rule empty to follow only the layer rule.
+
+Context tracking is enabled only when at least one active layer or assignment uses window rules, automatically switches to a simplified tracking mode when no active rules contain title conditions, and relies on Windows event subscriptions rather than continuous polling.
+
+Layer window rules are configured in the layer meta editing form. Assignment window rules are configured in the assignment editing form.
 
 The following sections describe what kinds of conditions can be used inside those rules.
 
@@ -124,7 +132,7 @@ Use `-` to invert a condition level.
 
 ## Multiple conditions
 
-Layer rules can contain multiple independent conditions separated by commas:
+Window rules can contain multiple independent conditions separated by commas:
 
 ```text
 c:XamlExplorerHostIslandWindow, firefox.exe[-t:Google|Yahoo], t:^Total Commander
@@ -147,7 +155,7 @@ Example:
 browsers = firefox.exe, chrome.exe, msedge.exe, opera.exe, vivaldi.exe
 ```
 
-Then a layer rule can simply be:
+Then a window rule can simply be:
 
 ```text
 browsers
@@ -170,6 +178,8 @@ Meaning:
 ```text
 browser windows whose title contains Cadans
 ```
+
+For browsers, this usually means the active tab title contains `Cadans`.
 
 This is equivalent to:
 
@@ -210,9 +220,42 @@ chrome.exe, msedge.exe, opera.exe, vivaldi.exe
 ```
 
 
+## Assignment rules
+
+Assignment rules use the same syntax as layer rules:
+
+```text
+browsers[t:Cadans]
+c:XamlExplorerHostIslandWindow
+-games
+```
+
+By default, assignment rules narrow the layer scope.
+
+Example:
+
+```text
+layer_rule = browsers
+assignment_rule = t:Cadans
+```
+
+The assignment is available only in browser windows whose title contains `Cadans`.
+
+To make an assignment ignore the layer rule, start its rule with `!`:
+
+```text
+layer_rule = browsers
+assignment_rule = !explorer.exe
+```
+
+The assignment is available in Explorer even though the layer itself is scoped to browsers.
+
+
 ## Empty rule
 
-Just leave the rule empty to keep the layer active everywhere.
+Leave a layer rule empty to keep the layer active everywhere.
+
+Leave an assignment rule empty to make the assignment follow only its layer rule.
 
 
 ## Display in the GUI
@@ -225,11 +268,11 @@ Refinements like `browsers[-t:Google]` are preserved.
 
 Hold `Alt` over the selected context to see the fully expanded form.
 
-##
+## Runtime contexts
 
 Contexts with identical runtime behavior are merged into a single displayed context.
 
-Conversely, a single layer rule may split into multiple visible contexts depending on how other layers interact with it.
+Conversely, a single layer or assignment rule may split into multiple visible contexts depending on how other active rules interact with it.
 
 Example:
 
@@ -245,7 +288,7 @@ browsers (layer1 & layer2)
 games (layer2)
 ```
 
-With `Alt` you can see which layer rules formed the current context.
+With `Alt` you can see which layer and assignment rules formed the current context.
 
 
 ## Notes
