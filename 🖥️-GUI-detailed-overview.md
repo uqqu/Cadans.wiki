@@ -12,7 +12,7 @@ GUI view with almost all built-in layers enabled:
 
 ##
 
-### > Keyboard view
+### Keyboard view
 
 The main part of the interface is a keyboard view, with additional mouse buttons placed around the numpad, and a helper key showing the current modifier(-s) state.  
 
@@ -42,7 +42,7 @@ Without separation, assignments follow the physical key; with it, they depend on
 
 ##
 
-### > Transition path and adding assignments
+### Transition path and adding assignments
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/uqqu/.other/refs/heads/master/readme_images/Cadans/gui_path.png">
@@ -70,7 +70,7 @@ If the assignment is edited outside of a single-layer view, a dropdown appears a
 
 ##
 
-### > Layouts
+### Layouts
 
 Below the keyboard view, on the right side next to the settings button, there is a dropdown for switching layouts.  
 
@@ -86,7 +86,7 @@ The layout list always includes global assignments, layouts installed in your sy
 
 ##
 
-### > Window contexts
+### Window contexts
 
 The left dropdown, under the “arrows”, is used to select the window context.  
 
@@ -102,7 +102,7 @@ When a non-global context is selected, holding `Alt` shows which layers contribu
 
 ##
 
-### > Chords
+### Chords
 
 The bottom-right list shows chords assigned at the current path. Clicking any of them will also highlight the corresponding keys on the keyboard view.  
 
@@ -116,7 +116,7 @@ To navigate into a chord and view or add child assignments, double-click it in t
 
 ##
 
-### > Gestures
+### Gestures
 
 The bottom-center list shows gestures assigned at the current path. The last event in the current path acts as the “trigger”.  
 Gestures cannot be added at the root level, under chords, or directly under other gestures – in these cases, there is no trigger.  
@@ -151,7 +151,7 @@ When enabled, the gesture is automatically smoothed to a unified start and end p
 
 ##
 
-### > Layers
+### Layers
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/uqqu/.other/refs/heads/master/readme_images/Cadans/gui_layers.png" width="600">
@@ -266,7 +266,7 @@ File structure:
 
 ##
 
-### > Assignment swapping
+### Assignment swapping
 
 The first button to the right of the process selector switches the interface into swap mode `🔀`. In this mode, navigation and modifier toggling are disabled.  
 
@@ -293,7 +293,7 @@ For example:
 
 ##
 
-### > Copying and pasting assignments
+### Copying and pasting assignments
 
 The three buttons next to swap mode control the assignment clipboard. It is available only in layer edit mode.  
 
@@ -331,7 +331,7 @@ In all cases, the clipboard is preserved and updated:
 
 ##
 
-### > Settings
+### Settings
 
 Finally, you can configure global behavior and interface preferences in the settings `🔧`.
 
