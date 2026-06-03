@@ -155,7 +155,7 @@ Available gestures will be displayed together with:
 * names
 * child gesture counts
 
-After the drawing length reaches the `minimum recognition length`, Live Hint switches into candidate mode and display the best recognition matches for the current shape.
+After the drawing length reaches the `minimum recognition length`, Live Hint switches into candidate mode and displays the best recognition matches for the current shape.
 
 When a gesture chain transition occurs, Live Hint automatically returns to navigation mode and displays the gestures available in the newly entered gesture table.
 
@@ -170,7 +170,7 @@ Available settings include:
 * **Display activation distance** – controls how much cursor movement is required before Live Hint appears. Depending on the triggers and gesture pools you use, this can be set to `0` to display Live Hint immediately when entering drawing mode, or increased so hints only appear during intentional drawing.
 * **Navigation and candidate limits** – configure the maximum number of entries displayed in navigation mode and candidate mode independently, as well as the minimum candidate score required for display.
 * **Primary and secondary positions** – Live Hint can use an alternative screen position when drawing begins in the same pool as its primary location, helping avoid overlap between the hint window and gesture input.
-* **Thumbnail line colors** – thumbnail rendering can use a dedicated Live Hint color, or inherit colors from the gestures themselves according to parental  assignment or global pool settings.
+* **Thumbnail line colors** – thumbnail rendering can use a dedicated Live Hint color, or inherit colors from the gestures themselves according to parent assignment or global pool settings.
 * **Size and appearance settings** – additional options control dimensions, spacing, colors, fonts, transparency, and other visual aspects of the interface.
 
 <br>
