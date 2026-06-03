@@ -86,19 +86,19 @@ The layout list always includes global assignments, layouts installed in your sy
 
 ##
 
-### > Processes
+### > Window contexts
 
-The left dropdown, under the “arrows”, is used to select the process context.  
+The left dropdown, under the “arrows”, is used to select the window context.  
 
-If process rules are set on active layers, the list will include, in addition to the general context `*`, separate contexts derived from those rules.
+If window rules are set on active layers or individual assignments, the list will include, in addition to the general context `*`, separate contexts derived from those rules.
 
-A context is a runtime grouping of processes that end up using the same execution branches. It does not always directly correspond to process rules (this is expected).  
+A context is a runtime grouping of windows that end up using the same execution branches. It does not always directly correspond to window rules (this is expected).  
 
 Selecting an item in this menu shows which assignments are applied for that context at runtime.  
 
-In single-layer view/edit mode, this menu is disabled and simply displays the layer’s process rule in its raw form.  
+In single-layer view/edit mode, this menu is disabled and simply displays the layer's window rule in its raw form.  
 
-When a non-global context is selected, holding `Alt` shows which layers contributed to this context and all processes included in it, without grouping.
+When a non-global context is selected, holding `Alt` shows which layers contributed to this context, with expanded process groups where possible.
 
 ##
 
@@ -175,13 +175,14 @@ Selected tags are preserved between sessions.
 
 ##
 
-The `Meta` button allows you to edit the layer name (and path), its description (with `Alt`), tags, and most importantly – the layer’s process rule.  
+The `Meta` button allows you to edit the layer name (and path), its description (with `Alt`), tags, and most importantly – the layer's window rule.  
 
 The rule applies to the entire layer:
-- to enable the layer only in specific processes – `+app.exe`;
-- to enable it everywhere except specified ones – `-app.exe, app2.exe`.  
+- to enable the layer only in specific applications or window states - `app.exe`, `browsers[t:Cadans]`;
+- to enable it everywhere except specified ones - `-app.exe`, `-games`.  
 
-You can use group names from settings (changes to a group do not require updating layer rules that reference it), and extend them directly in the rule – `-browsers, +firefox.exe`.  
+Rules can use process names, window classes with `c:`, title regular expressions with `t:`, nested refinements, inversion with `-`, and group names from settings. Changes to a group do not require updating layer or assignment rules that reference it.
+
 Rules take effect immediately after saving.  
 
 ##
@@ -219,7 +220,7 @@ File structure:
 > Values in square brackets indicate defaults.
 
 ```jsonc
-// meta information: version, tags, description, process rule
+// meta information: version, tags, description, window rule
 {
   "<LAYOUT_ID>": [  // "0" – global assignments
     "gesture_options",  // string (color settings for child gestures)
