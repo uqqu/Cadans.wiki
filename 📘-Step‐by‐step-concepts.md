@@ -2,7 +2,7 @@
 
 > All animations and their frames are slowed down for clarity
 
-### > Taps and holds
+### Taps and holds
 
 Basic events: one key – two actions.  
 
@@ -22,7 +22,7 @@ Tap/hold handling does not delay input. Events trigger on timer, on key release,
 
 ##
 
-### > Chords / combos
+### Chords / combos
 
 The next event type is chords. Simple: press the assigned combination – the event triggers.  
 
@@ -37,7 +37,7 @@ If no confirmation time is set, the chord triggers immediately when the combinat
 
 ##
 
-### > Gestures
+### Gestures
 
 Any key can act as a trigger for another type of event – gestures.  
 If gestures are assigned to a key, it automatically becomes a trigger without restricting other assignments.  
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/1559d7d0-45ea-4503-865a-50629ccd3015
 
 ##
 
-### > Custom modifiers
+### Custom modifiers
 
 The last type of assignment is a modifier. It allows you to define new actions for **all** other events when they are used together with it.  
 `q (hold) → ~`  
@@ -97,7 +97,7 @@ Modifiers can be combined with each other to create new assignments – `Alt[mod
 
 ##
 
-### > Event sources
+### Event sources
 
 In addition to the keyboard (including extra key rows), **mouse** events are supported on the same terms and with the same capabilities.  
 They can also be part of chords, act as modifiers, have their own actions, holds, gestures, and transitions. They are not treated as a separate subsystem and can be used in the same way as keyboard events.  
@@ -112,7 +112,7 @@ Everything else is available without restrictions, in any combination, and with 
 
 # 🗂️ Grouping and scope of assignments
 
-### > Layers
+### Layers
 
 All assignments are stored in separate files – layers, which can be configured independently and used to group assignments by categories and usage scenarios.  
 
@@ -127,7 +127,7 @@ Switching layers or sets of layers can be part of your regular workflow:
 
 ##
 
-### > Layouts
+### Layouts
 
 Assignments you add to a layer are global by default – they work as long as the layer is active, without additional conditions.  
 However, you can extend this behavior by adding assignments for specific keyboard layouts – they only apply to those layouts.  
@@ -149,7 +149,7 @@ The number of layouts and assignments is not limited.
 
 ##
 
-### > Window contexts
+### Window contexts
 
 You can also set a window rule for each layer. A layer's assignments can be excluded from certain applications, or limited to a specific process, window class, title state, tab title, or predefined group.
 
@@ -174,7 +174,7 @@ Updating a group in the settings automatically affects all layers and assignment
 
 ##
 
-### > Assignment tree
+### Assignment tree
 
 All assignments are combined into a single tree based on the logic described above.  
 For each active layer, layout, and process context, the final assignments are resolved with all priorities taken into account.
