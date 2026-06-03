@@ -1,7 +1,7 @@
 When creating assignments for events, a number of fields and options are available:  
 
 
-### > Action
+### Action
 
 Defines what will be executed when this assignment is reached.  
 If the assignment is an intermediate element in a chain, the action is executed on interruption or when explicitly specified.  
@@ -49,7 +49,7 @@ It is assigned automatically to hold events (**and may override an existing assi
 
 ##
 
-### > Action on release
+### Action on release
 
 Located in a separate section. This action is triggered when the key is released.  
 
@@ -61,7 +61,7 @@ Like all assignment parameters, it belongs to the specific event it is defined f
 
 ##
 
-### > Time before hold activation
+### Time before hold activation
 
 A field where you can specify a custom delay before the hold event is triggered.  
 If not set, the global value from settings is used.  
@@ -80,7 +80,7 @@ If there is no corresponding hold assignment, this setting has no effect.
 
 <details><summary>Chain settings (advanced)</summary>
 
-### > In-chain behavior
+### In-chain behavior
 
 For assignments used as part of a chain, two additional options are available:
 
@@ -100,7 +100,7 @@ For assignments used as part of a chain, two additional options are available:
 
 ##
 
-### > Child assignment behavior
+### Child assignment behavior
 
 The most basic parameter – the _waiting time for a child event_.  
 If no child event occurs within this time, the chain is interrupted.  
@@ -125,7 +125,7 @@ Alternative behaviors include:
 
 ##
 
-### > Gesture overlay settings
+### Gesture overlay settings
 
 A cosmetic section, used when a key acts as a gesture trigger.  
 Here you can configure the position of the hint text and separately customize three types of zones – corner, edge, and center/general zone.  
@@ -140,7 +140,7 @@ If no tap assignment exists, it is created automatically with default values.
 
 ##
 
-### > Window rule
+### Window rule
 
 Each assignment can be limited to specific windows with the same rule syntax used by layers: process names, `c:` class rules, `t:` title regular expressions, predefined groups, nested refinements, and inversion with `-`.
 
@@ -158,7 +158,7 @@ Leave the field empty to follow only the layer rule.
 
 ##
 
-### > Name in GUI
+### Name in GUI
 
 And the simplest option – how this assignment appears in the interface.  
 
