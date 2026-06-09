@@ -126,7 +126,7 @@ or combine gestures with any other assignment types:
 
 The system makes no distinction between these cases.
 
-https://github.com/user-attachments/assets/9cf7f2ee-0258-43c0-a2e8-5ede39ba1c40
+https://github.com/user-attachments/assets/082b7931-0c50-40fa-9be4-d35796de1324
 
 <br>
 
